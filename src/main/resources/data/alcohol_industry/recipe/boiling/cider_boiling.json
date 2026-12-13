@@ -2,10 +2,12 @@
   "type": "alcohol_industry:alcohol_boiling",
   "heatRequirement": "heated",
   "ingredients": [
-    { "item": "minecraft:apple" }
+    {
+      "item": "minecraft:apple"
+    }
   ],
   "fluidIngredient": {
-    "id": "alcohol_industry:fermented_apple_juice",
+    "fluid": "alcohol_industry:fermented_apple_juice",
     "amount": 1000
   },
   "fluidResult": {

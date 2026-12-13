@@ -7,13 +7,14 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="MrPotato"
+displayURL="https://modrinth.com/project/DK0udKSN"
 description=""
 logoFile="logo.png"
 
 [[dependencies."${mod_id}"]]
     modId="neoforge"
     type="required"
-    versionRange="(21,)"
+    versionRange="[21.1.125,)"
     ordering="NONE"
     side="BOTH"
 
@@ -27,7 +28,7 @@ logoFile="logo.png"
 [[dependencies."${mod_id}"]]
     modId="create"
     type="required"
-    versionRange="[6.0.9,6.1.0)"
+    versionRange="[6.0.7,)"
     ordering="NONE"
     side="BOTH"
 

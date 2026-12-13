@@ -1,37 +1,106 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "alcohol_industry:block/alcohol_boiler_side",
-    "bottom": "alcohol_industry:block/alcohol_boiler_bottom",
-    "top": "alcohol_industry:block/alcohol_boiler_top",
-    "front": "alcohol_industry:block/alcohol_boiler_front",
-    "side": "alcohol_industry:block/alcohol_boiler_side"
+    "0": "alcohol_industry:block/alcohol_boiler",
+    "particle": "alcohol_industry:block/alcohol_boiler_particle"
   },
   "elements": [
     {
-      "name": "body",
+      "name": "base",
       "from": [1, 0, 1],
-      "to": [15, 14, 15],
+      "to": [15, 2, 15],
       "faces": {
-        "north": { "texture": "#front", "uv": [1, 2, 15, 16] },
-        "south": { "texture": "#side",  "uv": [1, 2, 15, 16] },
-        "west":  { "texture": "#side",  "uv": [1, 2, 15, 16] },
-        "east":  { "texture": "#side",  "uv": [1, 2, 15, 16] },
-        "up":    { "texture": "#top",   "uv": [1, 1, 15, 15] },
-        "down":  { "texture": "#bottom","uv": [1, 1, 15, 15], "cullface": "down" }
+        "north": {"uv": [0, 0, 3.5, 0.5], "texture": "#0"},
+        "south": {"uv": [0, 0, 3.5, 0.5], "texture": "#0"},
+        "east": {"uv": [0, 0, 3.5, 0.5], "texture": "#0"},
+        "west": {"uv": [0, 0, 3.5, 0.5], "texture": "#0"},
+        "up": {"uv": [3.5, 0, 7, 3.5], "texture": "#0"},
+        "down": {"uv": [7, 0, 10.5, 3.5], "texture": "#0", "cullface": "down"}
       }
     },
     {
-      "name": "rim",
-      "from": [0, 14, 0],
-      "to": [16, 16, 16],
+      "name": "pot",
+      "from": [2, 2, 2],
+      "to": [14, 11, 14],
       "faces": {
-        "north": { "texture": "#side",   "uv": [0, 0, 16, 2] },
-        "south": { "texture": "#side",   "uv": [0, 0, 16, 2] },
-        "west":  { "texture": "#side",   "uv": [0, 0, 16, 2] },
-        "east":  { "texture": "#side",   "uv": [0, 0, 16, 2] },
-        "up":    { "texture": "#top",    "uv": [0, 0, 16, 16] },
-        "down":  { "texture": "#bottom", "uv": [0, 0, 16, 16] }
+        "north": {"uv": [10.5, 0, 13.5, 2.25], "texture": "#0"},
+        "south": {"uv": [0, 3.5, 3, 5.75], "texture": "#0"},
+        "east": {"uv": [0, 3.5, 3, 5.75], "texture": "#0"},
+        "west": {"uv": [0, 3.5, 3, 5.75], "texture": "#0"},
+        "up": {"uv": [3, 3.5, 6, 6.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "shoulder",
+      "from": [3, 11, 3],
+      "to": [13, 13, 13],
+      "faces": {
+        "north": {"uv": [6, 3.5, 8.5, 4], "texture": "#0"},
+        "south": {"uv": [6, 3.5, 8.5, 4], "texture": "#0"},
+        "east": {"uv": [6, 3.5, 8.5, 4], "texture": "#0"},
+        "west": {"uv": [6, 3.5, 8.5, 4], "texture": "#0"},
+        "up": {"uv": [8.5, 3.5, 11, 6], "texture": "#0"},
+        "down": {"uv": [11, 3.5, 13.5, 6], "texture": "#0"}
+      }
+    },
+    {
+      "name": "dome",
+      "from": [5, 13, 5],
+      "to": [11, 14, 11],
+      "faces": {
+        "north": {"uv": [13.5, 3.5, 15, 3.75], "texture": "#0"},
+        "south": {"uv": [13.5, 3.5, 15, 3.75], "texture": "#0"},
+        "east": {"uv": [13.5, 3.5, 15, 3.75], "texture": "#0"},
+        "west": {"uv": [13.5, 3.5, 15, 3.75], "texture": "#0"},
+        "up": {"uv": [0, 6.5, 1.5, 8], "texture": "#0"}
+      }
+    },
+    {
+      "name": "neck",
+      "from": [6, 14, 6],
+      "to": [10, 16, 10],
+      "faces": {
+        "north": {"uv": [1.5, 6.5, 2.5, 7], "texture": "#0"},
+        "south": {"uv": [1.5, 6.5, 2.5, 7], "texture": "#0"},
+        "east": {"uv": [1.5, 6.5, 2.5, 7], "texture": "#0"},
+        "west": {"uv": [1.5, 6.5, 2.5, 7], "texture": "#0"},
+        "up": {"uv": [2.5, 6.5, 3.5, 7.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "arm",
+      "from": [7, 14, 10],
+      "to": [9, 16, 15],
+      "faces": {
+        "east": {"uv": [3.5, 6.5, 4.75, 7], "texture": "#0"},
+        "west": {"uv": [3.5, 6.5, 4.75, 7], "texture": "#0"},
+        "up": {"uv": [4.75, 6.5, 5.25, 7.75], "texture": "#0"},
+        "down": {"uv": [5.25, 6.5, 5.75, 7.75], "texture": "#0"}
+      }
+    },
+    {
+      "name": "flange",
+      "from": [6, 13, 15],
+      "to": [10, 16, 16],
+      "faces": {
+        "north": {"uv": [5.75, 6.5, 6.75, 7.25], "texture": "#0"},
+        "south": {"uv": [6.75, 6.5, 7.75, 7.25], "texture": "#0"},
+        "east": {"uv": [5.75, 6.5, 6.75, 7.25], "texture": "#0"},
+        "west": {"uv": [5.75, 6.5, 6.75, 7.25], "texture": "#0"},
+        "up": {"uv": [7.75, 6.5, 8.75, 6.75], "texture": "#0"},
+        "down": {"uv": [8.75, 6.5, 9.75, 6.75], "texture": "#0"}
+      }
+    },
+    {
+      "name": "gauge",
+      "from": [9, 5, 1],
+      "to": [13, 9, 2],
+      "faces": {
+        "north": {"uv": [9.75, 6.5, 10.75, 7.5], "texture": "#0"},
+        "east": {"uv": [10.75, 6.5, 11, 7.5], "texture": "#0"},
+        "west": {"uv": [11, 6.5, 11.25, 7.5], "texture": "#0"},
+        "up": {"uv": [11.25, 6.5, 12.25, 6.75], "texture": "#0"},
+        "down": {"uv": [12.25, 6.5, 13.25, 6.75], "texture": "#0"}
       }
     }
   ]

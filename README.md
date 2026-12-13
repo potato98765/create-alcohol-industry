@@ -7,12 +7,12 @@ Including: Beer, Vodka, Whiskey, Tequila, Rum, Cider and Wine.
 The mod also introduces a new block called the Alcohol Boiler that can be used to turn the Alcohol Base into the specific type of beverage. You also have the Fermentation Barrel and the Juice Press used in making Wine.
 
 
-All the beverages are drinkable too! That will give you effects.
+All the beverages are drinkable too, and they give you effects!
 
 
 ## Recipes
 
-Avalibe with any recipe viewer mod like JEI or you can browse the wiki (wiki not made yet).
+Available with any recipe viewer mod like JEI, or you can browse the wiki (wiki not made yet).
 
 
 
@@ -30,12 +30,12 @@ Avalibe with any recipe viewer mod like JEI or you can browse the wiki (wiki not
 
 ## For Modpacks
 
-Can i include it in my modpack?
+Can I include it in my modpack?
 
 Yes, you can include it in any modpack if you credit me for the mod.
 
 ## For Developers
 
-The mod currently has no usable API, but will be implemented in the future.
+The mod currently has no usable API, but one will be implemented in the future.
 
-The mod is Open Source so you can look at the code and if you want to you can modify it and is it only for yourself, redistributing the mod or a modifiyed version if it is not allowed!
+The mod is open source, so you can look at the code, and if you want to, you can modify it for your own use only. Redistributing the mod or a modified version of it is not allowed!

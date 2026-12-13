@@ -1,0 +1,11 @@
+{
+  "type": "alcohol_industry:pressing",
+  "ingredient": {
+    "item": "minecraft:apple"
+  },
+  "result": {
+    "id": "alcohol_industry:apple_juice",
+    "amount": 250
+  },
+  "processingTime": 20
+}

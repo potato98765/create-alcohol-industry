@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "alcohol_industry:block/tequila_block"
+    }
+  }
+}

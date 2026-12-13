@@ -2,72 +2,68 @@ package com.mrpotato.alcohol_industry.block;
 
 import com.mrpotato.alcohol_industry.blockentity.JuicePressBlockEntity;
 import com.mrpotato.alcohol_industry.registry.ModBlockEntities;
-import com.simibubi.create.content.equipment.wrench.IWrenchable;
-import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidUtil;
-import org.jetbrains.annotations.Nullable;
 
-public class JuicePressBlock extends Block implements IBE<JuicePressBlockEntity>, IWrenchable, EntityBlock {
+public class JuicePressBlock extends MachineBlock<JuicePressBlockEntity> {
 
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    private static final VoxelShape SHAPE_Z = Shapes.or(
+        Block.box(0, 0, 0, 16, 5, 16),
+        Block.box(2, 5, 2, 14, 12, 14),
+        Block.box(0, 5, 6, 16, 16, 10));
+    private static final VoxelShape SHAPE_X = Shapes.or(
+        Block.box(0, 0, 0, 16, 5, 16),
+        Block.box(2, 5, 2, 14, 12, 14),
+        Block.box(6, 5, 0, 10, 16, 16));
 
     public JuicePressBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
-    }
-
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        Direction.Axis axis = state.getValue(FACING).getAxis();
+        return axis == Direction.Axis.X ? SHAPE_X : SHAPE_Z;
     }
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hitResult) {
+        JuicePressBlockEntity be = getBlockEntity(level, pos);
+        if (be == null) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+
         if (level.isClientSide) {
+            boolean willAct = canInteractWithFluid(level, pos, player, stack, hitResult.getDirection()) || be.canInsert(stack);
+            return willAct ? ItemInteractionResult.SUCCESS : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+
+        if (interactWithFluid(level, pos, player, hand, hitResult.getDirection())) {
             return ItemInteractionResult.SUCCESS;
         }
 
-        BlockEntity be = level.getBlockEntity(pos);
-        if (be instanceof JuicePressBlockEntity press) {
-            var fluidHandler = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, hitResult.getDirection());
-            if (fluidHandler != null && FluidUtil.interactWithFluidHandler(player, hand, fluidHandler)) {
-                return ItemInteractionResult.SUCCESS;
-            }
-
-            if (stack.is(Items.APPLE)) {
-                ItemStack remainder = press.insertApples(stack.copy());
-                if (remainder.getCount() < stack.getCount()) {
-                    if (!player.isCreative()) {
-                        stack.setCount(remainder.getCount());
-                    }
-                    return ItemInteractionResult.SUCCESS;
+        if (!stack.isEmpty()) {
+            ItemStack remainder = be.insertItem(stack.copy(), false);
+            int inserted = stack.getCount() - remainder.getCount();
+            if (inserted > 0) {
+                if (!player.isCreative()) {
+                    stack.shrink(inserted);
                 }
+                return ItemInteractionResult.SUCCESS;
             }
         }
 
@@ -75,40 +71,8 @@ public class JuicePressBlock extends Block implements IBE<JuicePressBlockEntity>
     }
 
     @Override
-    public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state,
-                              @Nullable BlockEntity blockEntity, ItemStack tool) {
-        if (!player.isCreative() && player.hasCorrectToolForDrops(state)) {
-            Block.popResource(level, pos, new ItemStack(this));
-        }
-    }
-
-    @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (!state.is(newState.getBlock())) {
-            BlockEntity be = level.getBlockEntity(pos);
-            if (be instanceof JuicePressBlockEntity press) {
-                press.dropContents();
-            }
-        }
-        super.onRemove(state, level, pos, newState, isMoving);
-    }
-
-    @Nullable
-    @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return ModBlockEntities.JUICE_PRESS.get().create(pos, state);
-    }
-
-    @SuppressWarnings("unchecked")
-    @Nullable
-    @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide) {
-            return null;
-        }
-        return ModBlockEntities.JUICE_PRESS.get() == type
-            ? (BlockEntityTicker<T>) (lvl, p, st, blockEntity) -> ((JuicePressBlockEntity) blockEntity).tick()
-            : null;
+    protected void dropContents(JuicePressBlockEntity blockEntity) {
+        blockEntity.dropContents();
     }
 
     @Override

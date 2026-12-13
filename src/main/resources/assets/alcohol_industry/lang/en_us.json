@@ -74,8 +74,8 @@
   "item.alcohol_industry.apple_wine": "Bottle of Apple Wine",
   "block.alcohol_industry.apple_wine_block": "Apple Wine",
 
-  "alcohol_industry.goggles.fermentation_barrel.stage1": "→ Fermented Apple Juice",
-  "alcohol_industry.goggles.fermentation_barrel.stage2": "→ Apple Wine",
+  "alcohol_industry.goggles.fermentation_barrel.result": "→ %s",
+  "alcohol_industry.goggles.fermentation_barrel.too_little": "Needs at least %s mB",
 
   "alcohol_industry.jei.fermentation": "Fermentation Barrel",
 
@@ -86,6 +86,13 @@
   "alcohol_industry.goggles.juice_press.input": "Input:",
   "alcohol_industry.goggles.juice_press.no_input": "No input",
   "alcohol_industry.goggles.juice_press.output": "Juice:",
+  "alcohol_industry.goggles.juice_press.pressing": "Pressing...",
 
-  "alcohol_industry.jei.juice_press": "Juice Press"
+  "alcohol_industry.jei.juice_press": "Juice Press",
+  "alcohol_industry.jei.amount": "%s mB",
+  "alcohol_industry.jei.time": "⏱ %s",
+
+  "alcohol_industry.heat.none": "None",
+  "alcohol_industry.heat.heated": "Heated",
+  "alcohol_industry.heat.superheated": "Superheated"
 }

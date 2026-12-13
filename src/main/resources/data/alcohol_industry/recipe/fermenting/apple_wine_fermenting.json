@@ -1,0 +1,8 @@
+{
+  "type": "alcohol_industry:fermenting",
+  "ingredient": {
+    "fluid": "alcohol_industry:fermented_apple_juice"
+  },
+  "result": "alcohol_industry:apple_wine",
+  "processingTime": 6000
+}
