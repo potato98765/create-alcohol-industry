@@ -1,5 +1,5 @@
 Copyright (c) 2026 Create: Alcohol Industry
-License Version 2.0
+License Version 2.1
 
 1. Viewable Source
 Permission is hereby granted to any person to view the source code of this project for educational purposes. Learning from, analyzing, and studying the code is encouraged.
@@ -9,15 +9,16 @@ Permission is hereby granted to fork, modify, adapt, and backport the source cod
 
 - Clear and visible credit is given to the original project ("Create: Alcohol Industry") along with a link to the original repository or project page.
 - The derivative work is clearly distinguished from the original project (e.g., by indicating it is an unofficial fork or backport).
-- The derivative work is not sold for a fee or placed behind a paywall.
+- The derivative work introduces genuine, meaningful functionality, fixes, or version compatibility (trivial or superficial changes made solely to bypass restrictions on re-uploading are not permitted).
+- The derivative work is free to download and is not sold for a fee or placed behind a paywall (earning standard platform ad/creator revenue, such as via Modrinth, is permitted).
 
-Redistributing the unmodified source code or assets on other platforms without permission remains strictly prohibited.
+Redistributing the unmodified source code, assets, or compiled binaries on other platforms—or redistributing any version of the project without proper credit—is strictly prohibited.
 
 3. Modpack Policy
 Notwithstanding the restrictions above, the compiled JAR file (the version of the mod intended for play) may be freely included in any modpack (public or private) without requiring explicit permission, provided that:
 
-- The modpack is not sold for a fee.
-- Credit is given to the original project ("Create: Alcohol Industry").
+- The modpack is free to download and is not sold for a fee or placed behind a paywall (earning standard platform ad/creator revenue is permitted).
+- Clear credit is given to the original project ("Create: Alcohol Industry").
 - The mod is not re-hosted individually on other websites outside of the modpack context.
 
 4. Requests for Permissions
