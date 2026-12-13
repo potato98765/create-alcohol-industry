@@ -20,7 +20,7 @@ Avalibe with any recipe viewer mod like JEI or you can browse the wiki (wiki not
 
 | MC Version | Mod Version | Create Version| Status |
 |------------|-------------|---------------|--------|
-| 1.21.1     | 1.0 and up  | 6.0.0 and up  | ✅     |
+| 1.21.1     | 1.0 and up  | 6.0.7 and up  | ✅     |
 
 ✅ **Supported**
 
