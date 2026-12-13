@@ -12,7 +12,7 @@ All the beverages are drinkable too! That will give you effects.
 
 ## Recipes
 
-Avalibe with any recipe viewer mod like JEI or you can browse the wiki (wiki not made yet).
+Viewable with any recipe viewer mod (eg. JEI) or you can browse the wiki (wiki not made yet).
 
 
 
@@ -22,14 +22,14 @@ Avalibe with any recipe viewer mod like JEI or you can browse the wiki (wiki not
 |------------|-------------|---------------|--------|
 | 1.21.1     | 1.0 and up  | 6.0.7 and up  | ✅     |
 
-✅ **Fully Supported, and gets new updates**
+✅ **Fully Supported**: Gets new updates
 
-🟧 **Long Term Support, only critical bugfixes**
+🟧 **Long Term Support (LTS)**: Only critical bugfixes
 
 🟥 **Unsupported**
 
 ## For Modpacks
 
-Can i include it in my modpack?
+Can I include it in my modpack?
 
 Yes, you can include it in any modpack if you credit me for the mod.
